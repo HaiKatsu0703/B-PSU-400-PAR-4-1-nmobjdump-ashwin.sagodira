@@ -5,39 +5,33 @@
 ## Makefile
 ##
 
-SRC	=	main.c
+SRC	=	src/main.c
 
-OBJ = $(SRC:.c=.o)
+SRC2 = src/objdump.c
+
+OBJ = $(SRC:.c=.o) 
+
+OBJ2 = $(SRC2:.c=.o)
 
 CFLAGS += -Werror -Wextra -I./include -g
 
-LIB	=	-L./lib/my -lmy
+NAME = my_nm
 
-NAME = libmy_malloc.so
+NAME2 = my_objdump
 
-NAME_EXEC = my_malloc
-
-$(NAME):	$(OBJ)
-		gcc -shared -fPIC -o $(NAME) $(SRC) $(CFLAGS)
+$(NAME):	$(OBJ) $(OBJ2)
+		gcc -o $(NAME) $(OBJ) $(CFLAGS)
+		gcc -o $(NAME2) $(OBJ2) $(CFLAGS)
 
 all:	$(NAME)
 
 clean:
 	rm -f $(OBJ)
+	rm -f $(OBJ2)
 
 fclean: clean
 	rm -f $(NAME)
-
-exe:
-	rm -f $(NAME_EXEC)
-	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC) -ldl -g $(CFLAGS)
-
-malloc:
-	rm -f $(NAME_EXEC)
-	gcc -L./ -o $(NAME_EXEC) test_malloc_free.c -l$(NAME_EXEC) -ldl -g $(CFLAGS)
-
-fclean_bis: fclean
-	rm -f $(NAME_EXEC)
+	rm -f $(NAME2)
 
 re:	fclean all
 

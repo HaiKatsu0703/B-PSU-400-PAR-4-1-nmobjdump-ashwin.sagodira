@@ -1,0 +1,3 @@
+src/*.o
+*.so
+test.c
