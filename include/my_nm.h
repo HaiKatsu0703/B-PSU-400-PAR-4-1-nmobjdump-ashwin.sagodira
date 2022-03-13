@@ -10,3 +10,7 @@
 
 
 #endif /* !MY_NM_H_ */
+
+typedef struct nm_s {
+    char *binary;
+}nm_t;
