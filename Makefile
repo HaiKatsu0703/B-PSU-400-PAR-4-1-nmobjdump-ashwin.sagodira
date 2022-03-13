@@ -13,7 +13,7 @@ OBJ = $(SRC:.c=.o)
 
 OBJ2 = $(SRC2:.c=.o)
 
-CFLAGS += -Werror -Wextra -I./include -g
+CFLAGS += -I./include -g
 
 NAME = my_nm
 

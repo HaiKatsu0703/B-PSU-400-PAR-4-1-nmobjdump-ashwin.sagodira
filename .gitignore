@@ -1,3 +1,6 @@
 src/*.o
 *.so
 test.c
+.vscode
+my_nm
+my_objdump
